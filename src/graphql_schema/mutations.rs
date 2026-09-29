@@ -28,7 +28,13 @@ impl Mutations {
             .await?;
 
         order.insert(db).await?;
-        
+
+        // ends with example.com
+        if order.recipient.email.ends_with("@example.com") {
+            return Ok(order);
+        }
+
+
         match tg_bot.send_messages(&order.to_text()).await  {
             Ok(_) => {},
             Err(e) => {
