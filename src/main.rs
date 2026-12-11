@@ -4,6 +4,7 @@ use actix_web_grants::permissions::AuthDetails;
 use actix_web_grants::GrantsMiddleware;
 use async_graphql_actix_web::{GraphQLRequest, GraphQLResponse};
 use grant::{Role, RoleData};
+use migration::{Migrator, MigratorTrait};
 use sea_orm::Database;
 use std::io;
 use session_service_grpc::Client;
@@ -42,6 +43,10 @@ async fn main() -> io::Result<()> {
     let db = Database::connect(&cfg.database_uri)
         .await
         .expect("Could not connect to database");
+
+    Migrator::up(&db, None)
+        .await
+        .map_err(|err| io::Error::other(format!("Could not apply database migrations: {err}")))?;
 
     let session_service_client = Client::new("localhost:50051".into());
 

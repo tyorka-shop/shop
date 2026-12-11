@@ -3627,6 +3627,7 @@ dependencies = [
  "indoc",
  "lazy_static",
  "log",
+ "migration",
  "reqwest",
  "sea-orm",
  "serde",
